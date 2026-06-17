@@ -1,0 +1,147 @@
+{
+  "projects": [
+    {
+      "name": "payments-platform",
+      "team": "Payments",
+      "groups": [
+        {
+          "id": "pay-prod",
+          "name": "Payments Production",
+          "resources": [
+            { "id": "i-0a1b2c3d", "name": "api-gateway", "type": "compute", "region": "us-east-1" },
+            { "id": "i-0a1b2c3e", "name": "ledger-service", "type": "compute", "region": "us-east-1" },
+            { "id": "vol-9f8e7d6c", "name": "ledger-data", "type": "storage", "region": "us-east-1" },
+            { "id": "pg-7766aabb", "name": "payments-db", "type": "database", "region": "us-east-1" },
+            { "id": "sg-1122ccdd", "name": "payments-vpc", "type": "network", "region": "us-east-1" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "data-lake",
+      "team": "Data Platform",
+      "groups": [
+        {
+          "id": "lake-analytics",
+          "name": "Analytics Cluster",
+          "resources": [
+            { "id": "i-0d4e5f60", "name": "spark-master", "type": "compute", "region": "us-west-2" },
+            { "id": "i-0d4e5f61", "name": "spark-worker-1", "type": "compute", "region": "us-west-2" },
+            { "id": "i-0d4e5f62", "name": "spark-worker-2", "type": "compute", "region": "us-west-2" },
+            { "id": "bkt-rawevents", "name": "raw-events-bucket", "type": "storage", "region": "us-west-2" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "edge-cdn",
+      "team": "Infrastructure",
+      "groups": [
+        {
+          "id": "edge-pop-syd",
+          "name": "Sydney Edge POP",
+          "resources": [
+            { "id": "i-0fab12cd", "name": "edge-cache-1", "type": "compute", "region": "ap-southeast-2" },
+            { "id": "i-0fab12ce", "name": "edge-cache-2", "type": "compute", "region": "ap-southeast-2" },
+            { "id": "lb-edge-syd", "name": "edge-loadbalancer", "type": "network", "region": "ap-southeast-2" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "sg-trading",
+      "team": "APAC Markets",
+      "groups": [
+        {
+          "id": "sg-trading-prod",
+          "name": "Singapore Trading Engine",
+          "resources": [
+            { "id": "i-sg-match01", "name": "matching-engine-1", "type": "compute", "region": "ap-southeast-1" },
+            { "id": "i-sg-match02", "name": "matching-engine-2", "type": "compute", "region": "ap-southeast-1" },
+            { "id": "vol-sg-orderbook", "name": "orderbook-data", "type": "storage", "region": "ap-southeast-1" },
+            { "id": "pg-sg-trades", "name": "trades-db", "type": "database", "region": "ap-southeast-1" },
+            { "id": "sg-sg-trading", "name": "trading-vpc", "type": "network", "region": "ap-southeast-1" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "sea-marketplace",
+      "team": "SEA Commerce",
+      "groups": [
+        {
+          "id": "sea-checkout",
+          "name": "SEA Checkout Services",
+          "resources": [
+            { "id": "i-sea-cart01", "name": "cart-service", "type": "compute", "region": "ap-southeast-1" },
+            { "id": "i-sea-pay01", "name": "payment-router", "type": "compute", "region": "ap-southeast-1" },
+            { "id": "bkt-sea-receipts", "name": "receipts-bucket", "type": "storage", "region": "ap-southeast-1" },
+            { "id": "lb-sea-checkout", "name": "checkout-lb", "type": "network", "region": "ap-southeast-1" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "id-edge",
+      "team": "Infrastructure",
+      "groups": [
+        {
+          "id": "id-edge-pop",
+          "name": "Jakarta Edge POP",
+          "resources": [
+            { "id": "i-id-cache01", "name": "edge-cache-1", "type": "compute", "region": "ap-southeast-3" },
+            { "id": "i-id-cache02", "name": "edge-cache-2", "type": "compute", "region": "ap-southeast-3" },
+            { "id": "lb-id-edge", "name": "edge-loadbalancer", "type": "network", "region": "ap-southeast-3" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "th-logistics",
+      "team": "Logistics",
+      "groups": [
+        {
+          "id": "th-fulfilment",
+          "name": "Bangkok Fulfilment",
+          "resources": [
+            { "id": "i-th-router01", "name": "route-optimizer", "type": "compute", "region": "ap-southeast-7" },
+            { "id": "pg-th-orders", "name": "orders-db", "type": "database", "region": "ap-southeast-7" },
+            { "id": "bkt-th-labels", "name": "shipping-labels", "type": "storage", "region": "ap-southeast-7" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "my-digital-bank",
+      "team": "Digital Banking",
+      "groups": [
+        {
+          "id": "my-core-banking",
+          "name": "KL Core Banking",
+          "resources": [
+            { "id": "i-my-core01", "name": "core-ledger-1", "type": "compute", "region": "ap-southeast-5" },
+            { "id": "i-my-core02", "name": "core-ledger-2", "type": "compute", "region": "ap-southeast-5" },
+            { "id": "pg-my-accounts", "name": "accounts-db", "type": "database", "region": "ap-southeast-5" },
+            { "id": "sg-my-bank", "name": "banking-vpc", "type": "network", "region": "ap-southeast-5" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "vn-streaming",
+      "team": "Media",
+      "groups": [
+        {
+          "id": "vn-transcode",
+          "name": "Hanoi Transcode Cluster",
+          "resources": [
+            { "id": "i-vn-trans01", "name": "transcoder-1", "type": "compute", "region": "ap-southeast-1" },
+            { "id": "i-vn-trans02", "name": "transcoder-2", "type": "compute", "region": "ap-southeast-1" },
+            { "id": "i-vn-trans03", "name": "transcoder-3", "type": "compute", "region": "ap-southeast-1" },
+            { "id": "bkt-vn-media", "name": "media-bucket", "type": "storage", "region": "ap-southeast-1" }
+          ]
+        }
+      ]
+    }
+  ]
+}
