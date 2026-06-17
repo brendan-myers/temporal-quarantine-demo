@@ -23,6 +23,8 @@ class QuarantineWorkflow:
         self.unquarantine_requested = False
         # resource id -> ACTIVE | ISOLATING | ISOLATED | RESTORING
         self.resources: dict[str, str] = {}
+        self.early_release_received = False
+        self.early_release = False
 
     @workflow.run
     async def run(self, input: QuarantineInput) -> None:
@@ -30,8 +32,19 @@ class QuarantineWorkflow:
         self.resources = {r.id: "ISOLATING" for r in input.resources}
         await asyncio.gather(*(self._isolate(r) for r in input.resources))
 
-        # 2. Sit isolated until the security team signals they're done.
         self.phase = "QUARANTINED"
+
+        # 1a. Early unquarantine of first resource
+        await workflow.wait_condition(lambda: self.early_release_received or self.unquarantine_requested)
+
+        if self.early_release:
+            self.resources[input.resources[0].id] = "RESTORING"
+            await workflow.execute_activity(
+                restore_resource, input.resources[0], start_to_close_timeout=ACTIVITY_TIMEOUT
+            )
+            self.resources[input.resources[0].id] = "ACTIVE"
+
+        # 2. Sit isolated until the security team signals they're done.
         await workflow.wait_condition(lambda: self.unquarantine_requested)
 
         # 3. Restore every resource in parallel; mark each active as it finishes.
@@ -56,6 +69,11 @@ class QuarantineWorkflow:
     @workflow.signal
     def unquarantine(self) -> None:
         self.unquarantine_requested = True
+
+    @workflow.signal
+    def early_release(self, early_release) -> None:
+        self.early_release_received = True
+        self.early_release = early_release
 
     @workflow.query
     def get_status(self) -> dict:
